@@ -69,6 +69,12 @@ $common.latex()$
 \setkomafont{descriptionlabel}{\sffamily\bfseries\color{rytvnavy}}
 \renewcommand*{\sectionformat}{\thesection\enskip}
 \RedeclareSectionCommand[beforeskip=2.2\baselineskip,afterskip=0.8\baselineskip]{section}
+% Fourth and fifth level headings (\paragraph, \subparagraph) are KOMA run-in headings by default.
+% Make them stand-alone like the levels above, so the heading no longer runs into the text.
+\setkomafont{subparagraph}{\sffamily\bfseries\color{rytvnavy}\fontsize{10.5}{13}\selectfont}
+\setkomafont{paragraph}{\sffamily\bfseries\color{rytvnavy}\fontsize{11}{14}\selectfont}
+\RedeclareSectionCommand[runin=false,indent=0pt,beforeskip=1.1\baselineskip,afterskip=0.35\baselineskip]{paragraph}
+\RedeclareSectionCommand[runin=false,indent=0pt,beforeskip=0.9\baselineskip,afterskip=0.3\baselineskip]{subparagraph}
 \setkomafont{caption}{\small\color{rytvink}}
 \usepackage{enumitem}
 \setlist{itemsep=0.2em,topsep=0.4em}

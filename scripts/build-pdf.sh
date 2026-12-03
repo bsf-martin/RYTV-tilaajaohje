@@ -10,6 +10,7 @@ pandoc "$in" -o "$out" \
   --from=markdown+escaped_line_breaks+hard_line_breaks \
   --pdf-engine=xelatex \
   --template=templates/pdf.latex \
+  --lua-filter=scripts/pdf-keep-captions.lua \
   --number-sections --toc --toc-depth=2 \
   -V assets="$assets" -V toc-title=Sisällys \
   -V documentclass=scrartcl -V classoption=a4paper -V fontsize=11pt \
