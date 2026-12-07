@@ -44,6 +44,7 @@ $common.latex()$
 \definecolor{rytvink}{HTML}{2E3A4D}
 \definecolor{rytvmist}{HTML}{BFC9D4}
 \definecolor{rytvhaze}{HTML}{E6E9EE}
+\definecolor{rytvstripe}{HTML}{F4F5F7} % Haze at 45 %, the HTML table stripe
 \definecolor{rytvclay}{HTML}{8C3B2E}
 
 % ---- RYTV: fonts (the same families as the web page; files are kept in templates/fonts-pdf) ----
@@ -85,7 +86,14 @@ $common.latex()$
   \def\FrameCommand{{\color{rytvmist}\vrule width 3pt}\hspace{0.9em}}%
   \MakeFramed{\advance\hsize-\width \FrameRestore}\itshape}{\endMakeFramed}
 \usepackage{etoolbox}
-\AtBeginEnvironment{longtable}{\small\arrayrulecolor{rytvmist}}
+% Tables as in the HTML (templates/rytv.css): no top or bottom rule, a 2 px Navy rule under the header,
+% every other body row tinted, roomier rows. scripts/pdf-tables.lua sets the header font.
+\AtBeginEnvironment{longtable}{%
+  \small\arrayrulecolor{rytvmist}%
+  \renewcommand{\arraystretch}{1.35}%
+  \renewcommand{\toprule}{}\renewcommand{\bottomrule}{}%
+  \renewcommand{\midrule}{\arrayrulecolor{rytvnavy}\specialrule{1.5pt}{0pt}{3pt}\arrayrulecolor{rytvmist}}%
+  \rowcolors{2}{rytvstripe}{white}}
 \setlength{\heavyrulewidth}{0.8pt}
 \setlength{\lightrulewidth}{0.4pt}
 \setlength{\parindent}{0pt}
