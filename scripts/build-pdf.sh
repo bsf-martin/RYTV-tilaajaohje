@@ -11,6 +11,7 @@ pandoc "$in" -o "$out" \
   --pdf-engine=xelatex \
   --template=templates/pdf.latex \
   --lua-filter=scripts/pdf-keep-captions.lua \
+  --lua-filter=scripts/pdf-tables.lua \
   --number-sections --toc --toc-depth=2 \
   -V assets="$assets" -V toc-title=Sisällys \
   -V documentclass=scrartcl -V classoption=a4paper -V fontsize=11pt \
